@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101318">
+  <title>Arquivo de Personagem — Carta de Vitral</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+
+    <div class="brand-mark">✦</div>
+
+
+  <main>
+
+    <section class="stage" aria-label="Carta interativa do personagem">
+      <div class="card-scene" id="cardScene">
+        <article class="character-card" id="characterCard">
+          <section class="card-face card-front" aria-label="Frente da carta: arte do personagem">
+            <div class="front-frame">
+              <img src="assets/vitral-personagem.webp" alt="Arte de vitral de um anjo com asas e túnica branca">
+              <div class="front-caption">
+              </div>
+            </div>
+            <button class="flip-hotspot" id="flipToBack" aria-label="Virar a carta"></button>
+          </section>
+
+          <section class="card-face card-back" aria-label="Verso da carta: informações do personagem">
+            <div class="back-inner">
+              <div class="back-heading">
+                <div>
+                  <p class="eyebrow">REGISTRO PESSOAL · 001</p>
+                  <input id="characterName" class="name-input" value="Nome do personagem" maxlength="36">
+                </div>
+                <div class="seal">✦</div>
+              </div>
+
+              <div class="virtue-block">
+                <select id="virtue">
+                  <option value="Coragem">Coragem</option>
+                  <option value="Compaixão">Compaixão</option>
+                  <option value="Esperança">Esperança</option>
+                  <option value="Justiça">Justiça</option>
+                  <option value="Lealdade">Lealdade</option>
+                  <option value="Sabedoria">Sabedoria</option>
+                  <option value="Humildade">Humildade</option>
+                  <option value="Paciência">Paciência</option>
+                  <option value="Outra">Outra</option>
+                </select>
+              </div>
+
+              <div class="attributes-section">
+                <div class="attributes-grid">
+                  <div class="attribute"><label for="agi">AGILIDADE</label><input id="agi" type="number" min="0" value="1"></div>
+                  <div class="attribute"><label for="for">FORÇA</label><input id="for" type="number" min="0" value="1"></div>
+                  <div class="attribute"><label for="int">INTELIGÊNCIA</label><input id="int" type="number" min="0" value="1"></div>
+                  <div class="attribute"><label for="pre">PRESENÇA</label><input id="pre" type="number" min="0" value="1"></div>
+                  <div class="attribute attribute-special"><label for="fiel">FIEL</label><input id="fiel" type="number" min="0" value="1"></div>
+                  <div class="attribute"><label for="vig">VIGOR</label><input id="vig" type="number" min="0" value="1"></div>
+                </div>
+              </div>
+
+              <div class="power-section">
+                <div class="section-title"><span>02</span> PODER <i></i></div>
+                <label for="powerName">NOME DO PODER</label>
+                <input id="powerName" class="text-input" value="Nome do poder" maxlength="45">
+                <label for="powerDescription">DESCRIÇÃO</label>
+                <textarea id="powerDescription" rows="3" placeholder="Descreva aqui como o poder funciona..."></textarea>
+              </div>
+
+              <nav class="card-actions" aria-label="Seções da ficha">
+                <button class="section-button" data-section="pericias"><span>✧</span> PERÍCIAS <b>↗</b></button>
+                <button class="section-button" data-section="status"><span>◇</span> STATUS <b>↗</b></button>
+                <button class="section-button" data-section="inventario"><span>▤</span> INVENTÁRIO <b>↗</b></button>
+              </nav>
+              <p class="back-footer">ARQUIVO PESSOAL · AS INFORMAÇÕES PODEM SER EDITADAS</p>
+              <button class="return-button" id="flipToFront">← VOLTAR AO VITRAL</button>
+            </div>
+          </section>
+        </article>
+      </div>
+      <p class="stage-hint"><span>✦</span> A carta permanece suspensa no espaço. Gire-a para conhecer seu portador.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
